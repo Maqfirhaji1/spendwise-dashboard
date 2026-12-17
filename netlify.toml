@@ -1,0 +1,7 @@
+# Netlify configuration for the static SpendWise website
+[build]
+  publish = "."
+  command = ""
+
+[build.environment]
+  NODE_VERSION = "20"
