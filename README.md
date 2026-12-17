@@ -105,3 +105,64 @@ No package installation or build step is required. An internet connection is onl
 ## Notes
 
 All displayed expenses are sample data. New changes are stored in the browser's JavaScript memory only and are not saved to a database or across page refreshes. Currency is displayed in Kenyan Shillings (KSh).
+
+
+---
+
+## Deployment and publishing with GitHub and Netlify
+
+### Project title and description
+
+**SpendWise — Interactive Budget Dashboard** is a static, responsive budgeting website. It allows users to record expenses, change a monthly budget, and see totals and budget status update in the browser.
+
+### Technologies used
+
+- HTML5 for page structure and forms.
+- CSS3 for styling and responsive layouts.
+- JavaScript (ES6+) for arrays, conditionals, loops, DOM manipulation, and event handling.
+- GitHub for source control and project hosting.
+- Netlify for static website hosting and continuous deployment.
+
+### GitHub repository information
+
+- Repository: [Maqfirhaji1/spendwise-dashboard](https://github.com/Maqfirhaji1/spendwise-dashboard)
+- Default branch: `main`
+- Visibility: Public
+
+### Live Netlify website URL
+
+**Pending first Netlify deployment.** After connecting this public GitHub repository to Netlify, set the site name to a meaningful available name such as `spendwise-garissa`. Copy the actual generated `.netlify.app` address into this section. Do not submit this README as deployment-complete until the real live URL has been added and tested.
+
+### Deployment process summary
+
+1. Keep the complete website files in the root of the public GitHub repository.
+2. Sign in to Netlify and choose **Add new project** / **Import an existing project**.
+3. Choose GitHub and authorize Netlify to access this repository.
+4. Select `Maqfirhaji1/spendwise-dashboard` and the `main` branch.
+5. Configure the site as a static website. The included `netlify.toml` sets the publish directory to the repository root (`.`) and does not require a build command.
+6. Deploy the site, then open **Site configuration** / **Domain management** to change the generated site name to an available name related to SpendWise.
+7. Copy the live Netlify URL and replace the pending note above with the actual URL.
+8. Test the website on desktop and mobile. Check that the HTML, CSS, JavaScript, forms, expense list, and budget updates work.
+9. To test continuous deployment, make a visible change to the page, commit and push it to the `main` branch, then confirm Netlify starts and completes a new production deploy. Refresh the live site and verify the visible change is present.
+
+### Challenges encountered during deployment
+
+The project is a static HTML/CSS/JavaScript site and does not need a package installation or compilation step. The main deployment dependency is authorizing Netlify to access the GitHub repository and choosing the correct publish directory. The `netlify.toml` file documents the root publish directory so the site can be deployed without a build command. The first Netlify deployment and its URL still need to be completed in the Netlify account.
+
+### Lessons learned
+
+- A public GitHub repository can act as the source for a hosted website.
+- Netlify can publish static files directly without a framework or build process.
+- A correct publish directory is essential for Netlify to find `index.html`.
+- Connecting a GitHub branch enables continuous deployment after future pushes.
+- A successful deployment should be followed by browser testing of layout, assets, scripts, and interactive features.
+
+### Deployment verification checklist
+
+- [ ] Netlify project is connected to the public GitHub repository.
+- [ ] First production deployment succeeds.
+- [ ] A meaningful Netlify site name has been set.
+- [ ] Actual live Netlify URL is added above.
+- [ ] Live website loads with no missing CSS or JavaScript.
+- [ ] Add, delete, clear, and budget-update actions work on the live site.
+- [ ] A visible change is pushed to GitHub and appears after an automatic Netlify deployment.
