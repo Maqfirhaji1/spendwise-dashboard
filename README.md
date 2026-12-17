@@ -4,7 +4,7 @@ A responsive personal-finance dashboard interface built with semantic HTML5 and 
 
 ## Project overview
 
-The dashboard presents a user's financial snapshot, spending categories, recent transactions, and monthly budget overview. It uses realistic static sample data in Kenyan Shillings (KSh). No JavaScript or backend functionality is required for this assignment.
+The dashboard presents a user's financial snapshot, spending categories, recent transactions, and monthly budget overview. It uses realistic static sample data in Kenyan Shillings (KSh). The dashboard includes a JavaScript foundation for collecting budget and expense inputs, validating values, calculating the remaining balance and spending percentage, and printing a labelled report in the browser console. It does not use a backend or save data. assignment.
 
 ## Files
 
@@ -78,3 +78,23 @@ Set your operating system or browser's preferred color scheme to dark. The dashb
 ## Notes
 
 All financial information and account details shown are fictional sample content for demonstration purposes. The dashboard is a static front-end layout and does not process or store real financial data.
+
+
+## Week 6 JavaScript foundation
+
+- `script.js` is linked from `index.html` using a deferred script.
+- `const` and `let` variables store currency, sample values, and user-entered amounts.
+- Browser prompts collect the monthly budget and total expenses.
+- Input is converted to numbers and validated as non-negative values.
+- Reusable functions calculate the remaining balance and percentage spent.
+- The report is printed in the browser Developer Tools Console.
+
+## How to run
+
+1. Open `index.html` in a modern browser.
+2. Enter a monthly budget and total expenses in the prompts.
+3. Press **F12** and open the **Console** tab to see the report.
+
+Sample test: budget `120000`, expenses `45000`; expected balance `75000` and spending `37.50%`.
+
+All financial figures are fictional sample data. Calculations run locally in the browser and are not saved or sent to a server.
