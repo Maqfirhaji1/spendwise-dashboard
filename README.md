@@ -1,100 +1,107 @@
-# SpendWise Dashboard Shell
+# SpendWise — Interactive Budget Dashboard
 
-A responsive personal-finance dashboard interface built with semantic HTML5 and modern CSS. This project is the visual foundation for a future SpendWise budgeting and expense-tracking capstone project.
+SpendWise is a responsive personal budgeting dashboard built with HTML, CSS, and JavaScript. The Week 6 update turns the static dashboard into an interactive expense tracker: users can add and delete expenses, clear records, change their monthly budget, and see the dashboard recalculate immediately.
 
-## Project overview
-
-The dashboard presents a user's financial snapshot, spending categories, recent transactions, and monthly budget overview. It uses realistic static sample data in Kenyan Shillings (KSh). The dashboard includes a JavaScript foundation for collecting budget and expense inputs, validating values, calculating the remaining balance and spending percentage, and printing a labelled report in the browser console. It does not use a backend or save data. assignment.
-
-## Files
+## Project files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Defines the page structure, navigation, dashboard summary, category cards, transactions, and budget overview. |
-| `style.css` | Defines the visual theme, CSS Grid and Flexbox layouts, responsive breakpoints, card interactions, and dark-mode variables. |
-| `README.md` | Explains the project, technologies, features, and how to run it. |
+| `index.html` | Dashboard layout, expense form, expense list, and budget controls. |
+| `style.css` | Responsive layout, dashboard styling, and interactive form/list components. |
+| `script.js` | Expense array, conditional budget decisions, loops, DOM updates, and event listeners. |
+| `README.md` | Project overview, implementation notes, and testing guide. |
 
-## Features
+## Improvements made this week
 
-- Sidebar navigation and a dashboard header.
-- Four financial summary cards: total balance, monthly income, expenses, and savings.
-- Six category cards: Food & Groceries, Transport, Rent & Housing, Entertainment, Savings, and Utilities.
-- Recent transaction list and monthly budget overview.
-- Kenyan Shilling (KSh) sample financial figures.
-- Light and dark color palettes using CSS custom properties.
-- Responsive layout: the page changes to one column below 768px.
-- Keyboard-accessible category cards with visible focus styling.
-- Hover and keyboard-focus micro-interactions lasting 220ms.
-- Reduced-motion support for users who prefer less animation.
+- Added an expense form with name, amount, category, and date fields.
+- Added a live expense list showing all recorded expenses.
+- Added delete controls for individual expense records and a Clear all action.
+- Added a form to change the monthly budget.
+- Updated the dashboard expense total, budget progress bar, remaining amount, and budget status dynamically.
+- Added validation and helpful messages for invalid form submissions.
+- Made the expense manager responsive for mobile and desktop screens.
 
-## Layout techniques
+## How conditionals are used
 
-### CSS Grid
-CSS Grid controls the overall two-column page layout (sidebar and main content), the summary cards, category cards, and lower dashboard panels. At mobile widths, the main dashboard layout becomes a single column.
+The `getBudgetStatus()` function uses `if`, `else if`, and `else` statements to evaluate the difference between the monthly budget and total expenses.
 
-### Flexbox
-Flexbox arranges the sidebar navigation, header controls, profile area, card headings, card content, transaction rows, and footer content.
+- If expenses exceed the budget, the dashboard displays **Over budget** and the overspent amount.
+- If expenses exactly equal the budget, it displays **Budget fully used**.
+- If 80% or more of the budget has been spent, it displays **Approaching limit**.
+- Otherwise, it displays **On track** and the remaining balance.
 
-### CSS custom properties
-The `:root` selector defines the brand, accent, surface, background, text, border, status, and shadow tokens. The dark-mode media query overrides the root color variables so the same components can use the alternate palette.
+Validation conditionals also prevent empty names, invalid amounts, and invalid budget values from being added.
 
-### Responsive design
-A media query at `max-width: 767px` stacks the dashboard into one column and adapts the navigation for narrow screens. A tablet breakpoint adjusts the card grids.
+## How arrays are used to store data
+
+The `expenses` array stores multiple expense objects. Each object has an `id`, `title`, `amount`, `category`, and `date`. This makes it possible to manage many records using one collection rather than separate variables for every expense.
+
+- `expenses.push()` adds a new record.
+- `filter()` removes a selected record or clears the collection.
+- Each record has a unique ID so the correct expense can be deleted.
+
+The records are held in memory while the page is open. Refreshing the browser resets the list to the three sample records.
+
+## How loops process the data
+
+The `for...of` loop in `calculateTotalExpenses()` visits every expense and adds its amount to the total. A second `for...of` loop in `renderExpenseList()` creates a visible row for each record. These loops automatically work with the current number of expenses.
+
+## How the DOM is updated
+
+The application uses DOM methods such as `querySelector()`, `createElement()`, `textContent`, `append()`, `replaceChildren()`, and `className`.
+
+After any successful add, delete, clear, or budget update, `updateDashboard()` recalculates totals and updates:
+- The monthly expenses summary card.
+- The total spent and budget amount.
+- The budget progress bar and percentage labels.
+- The status badge and explanatory message.
+- The expense list and record count.
+
+User-entered expense names are assigned with `textContent` rather than inserted as HTML.
+
+## How user interactions are handled through events
+
+JavaScript event listeners connect user actions to application logic:
+
+1. The expense form listens for the `submit` event, validates input, adds an object to the array, and refreshes the dashboard.
+2. The expense list listens for `click` events. Event delegation detects which delete button was clicked and removes that record.
+3. The budget form listens for `submit` and updates the monthly budget after validation.
+4. The Clear all button listens for `click` and asks for confirmation before removing all records.
+
+Each event calls the appropriate update function so the displayed data stays in sync with the array.
+
+## Challenges encountered and how they were resolved
+
+- **Keeping totals accurate after several changes:** all totals are recalculated from the expense array whenever a record changes, instead of manually adjusting separate totals.
+- **Handling buttons created dynamically:** event delegation is attached to the expense-list container, so delete buttons added later also work.
+- **Preventing invalid data:** form validation checks that names are present and amounts and budgets are valid positive numbers.
+- **Displaying user-entered text safely:** expense names are inserted using `textContent`, avoiding unsafe HTML insertion.
+- **Handling an empty expense list:** the interface displays a helpful empty-state message and disables the Clear all button.
 
 ## How to run
 
-1. Download or clone this repository.
-2. Open the project folder.
-3. Open `index.html` in a modern web browser.
+1. Clone or download this repository.
+2. Open the folder in Visual Studio Code.
+3. Open `index.html` in a browser, or run it with the Live Server extension.
+4. Add an expense using the form.
+5. Delete one expense, try Clear all, and add another.
+6. Change the monthly budget and observe the total, progress bar, and status message.
 
-No package installation, build process, or server is required. An internet connection is only needed if you want the optional Google Fonts to load; fallback fonts are provided.
+No package installation or build step is required. An internet connection is only needed for the optional Google Fonts.
 
-## How to test responsiveness
+## Testing checklist
 
-1. Open `index.html` in Chrome.
-2. Open Developer Tools (`F12` or `Ctrl + Shift + I`).
-3. Select the **Toggle device toolbar** icon.
-4. Test desktop, tablet, and mobile widths.
-5. Confirm that at widths below 768px the dashboard uses a single-column layout.
-
-## How to test the dark theme
-
-Set your operating system or browser's preferred color scheme to dark. The dashboard will automatically apply the dark palette through `prefers-color-scheme: dark`.
-
-## Assignment requirements checklist
-
-- [x] Sidebar / navigation menu
-- [x] Header
-- [x] At least six realistic financial category cards
-- [x] CSS Grid for the overall page layout
-- [x] Flexbox for internal component arrangements
-- [x] No absolute positioning for page layout
-- [x] CSS custom properties declared on `:root`
-- [x] Responsive single-column layout below 768px
-- [x] Hover and keyboard-focus card interactions (220ms)
-- [x] Dark theme using root variable overrides
-- [x] README documentation
+- [ ] Add an expense with valid details.
+- [ ] Try submitting the form with a missing name or amount.
+- [ ] Add multiple expenses and verify the total.
+- [ ] Delete one expense and verify that totals change.
+- [ ] Clear all records and verify the empty-state message.
+- [ ] Set a budget below expenses and verify **Over budget**.
+- [ ] Set expenses equal to the budget and verify **Budget fully used**.
+- [ ] Spend 80% or more and verify **Approaching limit**.
+- [ ] Set a higher budget and verify **On track**.
+- [ ] Check the layout on desktop and mobile.
 
 ## Notes
 
-All financial information and account details shown are fictional sample content for demonstration purposes. The dashboard is a static front-end layout and does not process or store real financial data.
-
-
-## Week 6 JavaScript foundation
-
-- `script.js` is linked from `index.html` using a deferred script.
-- `const` and `let` variables store currency, sample values, and user-entered amounts.
-- Browser prompts collect the monthly budget and total expenses.
-- Input is converted to numbers and validated as non-negative values.
-- Reusable functions calculate the remaining balance and percentage spent.
-- The report is printed in the browser Developer Tools Console.
-
-## How to run
-
-1. Open `index.html` in a modern browser.
-2. Enter a monthly budget and total expenses in the prompts.
-3. Press **F12** and open the **Console** tab to see the report.
-
-Sample test: budget `120000`, expenses `45000`; expected balance `75000` and spending `37.50%`.
-
-All financial figures are fictional sample data. Calculations run locally in the browser and are not saved or sent to a server.
+All displayed expenses are sample data. New changes are stored in the browser's JavaScript memory only and are not saved to a database or across page refreshes. Currency is displayed in Kenyan Shillings (KSh).
