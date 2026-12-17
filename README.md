@@ -1,170 +1,175 @@
-# SpendWise — Interactive Budget Dashboard
+# SpendWise — Personal Finance Dashboard
 
-SpendWise is a responsive personal budgeting dashboard built with HTML, CSS, and JavaScript. The Week 6 update turns the static dashboard into an interactive expense tracker: users can add and delete expenses, clear records, change their monthly budget, and see the dashboard recalculate immediately.
+A responsive personal finance dashboard built with **HTML5, CSS3, and vanilla JavaScript**. SpendWise presents a monthly financial overview and includes an interactive expense manager where users can add, delete, and clear expense records, change a monthly budget, and see totals and budget status recalculate.
 
-## Project files
+## Live project
 
-| File | Purpose |
+- **Live website:** https://spendwise-dashboard-lx9l.netlify.app/
+- **GitHub repository:** https://github.com/Maqfirhaji1/spendwise-dashboard
+- **Hosting:** Netlify
+- **Production branch:** `main)
+
+## Features
+
+### Dashboard interface
+- Financial summary cards for balance, income, expenses, and savings.
+- Spending category cards with amounts and progress indicators.
+- Recent transaction examples.
+- Monthly budget overview.
+- Responsive sidebar navigation and dashboard layout.
+- Light and dark appearance based on the visitor's system preference.
+
+### Interactive expense manager
+- Add an expense with a name, amount, category, and date.
+- View expense records in a generated list.
+- Delete an individual expense.
+- Clear all expense records after confirmation.
+- Change the monthly budget.
+- Recalculate expense totals, remaining budget, progress, and budget status after changes.
+- Validate required fields and positive numeric values.
+- Display an empty-state message when no expense records remain.
+
+> **Data note:** The current expense manager stores records in a JavaScript array in the browser's memory. It does not use a database or browser storage. Added records and budget changes reset when the page is refreshed. The financial summary cards and category/transaction examples in the main dashboard are illustrative sample content; they are not connected to a bank account or live financial data.
+
+## Technologies
+
+| Technology | Use |
 |---|---|
-| `index.html` | Dashboard layout, expense form, expense list, and budget controls. |
-| `style.css` | Responsive layout, dashboard styling, and interactive form/list components. |
-| `script.js` | Expense array, conditional budget decisions, loops, DOM updates, and event listeners. |
-| `README.md` | Project overview, implementation notes, and testing guide. |
+| HTML5 | Page structure, navigation, dashboard sections, and forms |
+| CSS3 | Layout, visual design, responsive breakpoints, and theme variables |
+| JavaScript (ES6+) | Arrays, objects, conditionals, loops, DOM manipulation, validation, and event handling |
+| Git and GitHub | Version control and source-code repository |
+| Netlify | Static website hosting and Git-based deployment |
 
-## Improvements made this week
+No framework, package installation, or compilation step is required.
 
-- Added an expense form with name, amount, category, and date fields.
-- Added a live expense list showing all recorded expenses.
-- Added delete controls for individual expense records and a Clear all action.
-- Added a form to change the monthly budget.
-- Updated the dashboard expense total, budget progress bar, remaining amount, and budget status dynamically.
-- Added validation and helpful messages for invalid form submissions.
-- Made the expense manager responsive for mobile and desktop screens.
+## Project structure
 
-## How conditionals are used
+```text
+spendwise-dashboard/
+├── index.html      # Dashboard structure and forms
+├── style.css       # Dashboard styling and responsive layout
+├── script.js       # Expense and budget interactions
+├── netlify.toml    # Netlify publishing configuration
+└── README.md       # Project documentation
+```
 
-The `getBudgetStatus()` function uses `if`, `else if`, and `else` statements to evaluate the difference between the monthly budget and total expenses.
+## How the JavaScript concepts are used
 
-- If expenses exceed the budget, the dashboard displays **Over budget** and the overspent amount.
-- If expenses exactly equal the budget, it displays **Budget fully used**.
-- If 80% or more of the budget has been spent, it displays **Approaching limit**.
-- Otherwise, it displays **On track** and the remaining balance.
+### Variables, arrays, and objects
+The application uses a `monthlyBudget` variable and an `expenses` array. Each expense is represented as an object containing an ID, title, amount, category, and date. New records are added to the array; filtering is used to remove selected records.
 
-Validation conditionals also prevent empty names, invalid amounts, and invalid budget values from being added.
+### Conditionals
+The `getBudgetStatus()` function evaluates the remaining budget and selects a status:
+- **Over budget:** expenses exceed the budget.
+- **Budget fully used:** expenses equal the budget.
+- **Approaching limit:** at least 80% of the budget has been spent.
+- **On track:** spending is below the 80% threshold.
 
-## How arrays are used to store data
+Conditional checks also validate user input and handle an empty expense list.
 
-The `expenses` array stores multiple expense objects. Each object has an `id`, `title`, `amount`, `category`, and `date`. This makes it possible to manage many records using one collection rather than separate variables for every expense.
+### Loops
+A `for...of` loop in `calculateTotalExpenses()` adds the amounts of all expense objects. Another loop in `renderExpenseList()` creates a visible row for every record.
 
-- `expenses.push()` adds a new record.
-- `filter()` removes a selected record or clears the collection.
-- Each record has a unique ID so the correct expense can be deleted.
+### DOM manipulation
+The script selects form and display elements with methods such as `querySelector()`. It creates expense rows with `createElement()`, updates text and attributes, appends elements, and uses `replaceChildren()` to refresh the list.
 
-The records are held in memory while the page is open. Refreshing the browser resets the list to the three sample records.
+User-entered expense names are displayed with `textContent`, rather than being inserted as HTML.
 
-## How loops process the data
+### Events and user interaction
+- The expense form handles the `submit` event to validate and add a record.
+- The expense-list container handles click events through event delegation for delete buttons.
+- The Clear all button handles clicks and requests confirmation.
+- The budget form handles submission to validate and update the monthly budget.
 
-The `for...of` loop in `calculateTotalExpenses()` visits every expense and adds its amount to the total. A second `for...of` loop in `renderExpenseList()` creates a visible row for each record. These loops automatically work with the current number of expenses.
+## Run the project locally
 
-## How the DOM is updated
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Maqfirhaji1/spendwise-dashboard.git
+   ```
+2. Open the `spendwise-dashboard` folder in Visual Studio Code or another editor.
+3. Open `index.html` in a web browser, or use the Live Server extension.
+4. Try adding, deleting, and clearing expenses.
+5. Change the monthly budget and observe the recalculated status.
 
-The application uses DOM methods such as `querySelector()`, `createElement()`, `textContent`, `append()`, `replaceChildren()`, and `className`.
+An internet connection is needed to load the optional Google Fonts. The core site is static and does not require a server-side application.
 
-After any successful add, delete, clear, or budget update, `updateDashboard()` recalculates totals and updates:
-- The monthly expenses summary card.
-- The total spent and budget amount.
-- The budget progress bar and percentage labels.
-- The status badge and explanatory message.
-- The expense list and record count.
+## Testing guide
 
-User-entered expense names are assigned with `textContent` rather than inserted as HTML.
+Use this checklist when testing the interactive expense manager:
 
-## How user interactions are handled through events
+- [ ] Add an expense with valid details and confirm it appears in the list.
+- [ ] Try submitting without a required field.
+- [ ] Try an invalid or non-positive amount.
+- [ ] Add multiple expenses and check the total.
+- [ ] Delete one record and confirm the total changes.
+- [ ] Clear all records and confirm the empty state appears.
+- [ ] Set the budget below total expenses and confirm **Over budget**.
+- [ ] Set the budget equal to total expenses and confirm **Budget fully used**.
+- [ ] Confirm **Approaching limit** at 80% or more of the budget.
+- [ ] Set a higher budget and confirm **On track**.
+- [ ] Check the layout at desktop and mobile widths.
+- [ ] Refresh the page and confirm the documented in-memory reset behavior.
 
-JavaScript event listeners connect user actions to application logic:
+The live site has been opened and its dashboard has been confirmed to load. The interactive test cases above should be completed in the browser before marking them as passed.
 
-1. The expense form listens for the `submit` event, validates input, adds an object to the array, and refreshes the dashboard.
-2. The expense list listens for `click` events. Event delegation detects which delete button was clicked and removes that record.
-3. The budget form listens for `submit` and updates the monthly budget after validation.
-4. The Clear all button listens for `click` and asks for confirmation before removing all records.
+## Deployment with GitHub and Netlify
 
-Each event calls the appropriate update function so the displayed data stays in sync with the array.
+The project is deployed from the GitHub repository using Netlify.
 
-## Challenges encountered and how they were resolved
+### Netlify configuration
 
-- **Keeping totals accurate after several changes:** all totals are recalculated from the expense array whenever a record changes, instead of manually adjusting separate totals.
-- **Handling buttons created dynamically:** event delegation is attached to the expense-list container, so delete buttons added later also work.
-- **Preventing invalid data:** form validation checks that names are present and amounts and budgets are valid positive numbers.
-- **Displaying user-entered text safely:** expense names are inserted using `textContent`, avoiding unsafe HTML insertion.
-- **Handling an empty expense list:** the interface displays a helpful empty-state message and disables the Clear all button.
+The `netlify.toml` file configures the static site:
 
-## How to run
+- **Publish directory:** `.` (repository root)
+- **Build command:** empty; no build command is required
+- **Node version setting:** `20`
 
-1. Clone or download this repository.
-2. Open the folder in Visual Studio Code.
-3. Open `index.html` in a browser, or run it with the Live Server extension.
-4. Add an expense using the form.
-5. Delete one expense, try Clear all, and add another.
-6. Change the monthly budget and observe the total, progress bar, and status message.
+Netlify serves the static files directly from the repository root, where `index.html` is located.
 
-No package installation or build step is required. An internet connection is only needed for the optional Google Fonts.
+### Deployment steps
 
-## Testing checklist
+1. Push the website files to the public GitHub repository.
+2. Sign in to Netlify and choose **Add new project** or **Import an existing project**.
+3. Connect the GitHub account and grant Netlify access to the repository.
+4. Select `Maqfirhaji1/spendwise-dashboard`.
+5. Select the `main` branch.
+6. Confirm the publish directory is the repository root and no build command is needed.
+7. Start the deployment and wait for Netlify to finish publishing.
+8. Open the generated production URL and check that the dashboard loads.
+9. For continuous deployment, push a subsequent change to `main` and confirm Netlify starts a new production deployment.
 
-- [ ] Add an expense with valid details.
-- [ ] Try submitting the form with a missing name or amount.
-- [ ] Add multiple expenses and verify the total.
-- [ ] Delete one expense and verify that totals change.
-- [ ] Clear all records and verify the empty-state message.
-- [ ] Set a budget below expenses and verify **Over budget**.
-- [ ] Set expenses equal to the budget and verify **Budget fully used**.
-- [ ] Spend 80% or more and verify **Approaching limit**.
-- [ ] Set a higher budget and verify **On track**.
-- [ ] Check the layout on desktop and mobile.
+### Continuous deployment
 
-## Notes
+The Netlify site is connected to the GitHub repository's `main` branch. Commits pushed to that branch are intended to trigger a new deployment automatically. To complete the assignment's deployment verification, make a small visible change, push it to GitHub, and confirm that the updated version appears on the live website.
 
-All displayed expenses are sample data. New changes are stored in the browser's JavaScript memory only and are not saved to a database or across page refreshes. Currency is displayed in Kenyan Shillings (KSh).
+## Challenges and lessons learned
 
+- **Repository access:** Netlify must be authorized to access the correct GitHub repository.
+- **Publish directory:** The publish directory must point to the folder containing `index.html`; this project uses the repository root.
+- **No build step:** A plain HTML, CSS, and JavaScript project can be published without a framework build command.
+- **Keeping totals consistent:** Recalculating values from the expense array after each action helps keep the displayed figures synchronized.
+- **Dynamic controls:** Event delegation allows delete actions to work for rows created after the page loads.
+- **Deployment workflow:** Connecting a Git branch to Netlify makes it possible to publish future commits without manually uploading the site.
+
+## Deployment checklist
+
+- [x] Public GitHub repository created and project files pushed.
+- [x] Netlify connected to the GitHub repository.
+- [x] Production site deployed.
+- [x] Live website URL recorded in this README.
+- [x] Live website opened and dashboard loading confirmed.
+- [ ] Add, delete, clear, and budget-update interactions tested on the live site.
+- [ ] Responsive layout checked on desktop and mobile.
+- [ ] A later GitHub commit confirmed to trigger a new Netlify deployment.
+
+## Author / project
+
+**Project:** SpendWise — Personal Finance Dashboard  
+**Repository owner:** Maqfirhaji1  
+**Currency displayed:** Kenyan Shillings (KSh)
 
 ---
 
-## Deployment and publishing with GitHub and Netlify
-
-### Project title and description
-
-**SpendWise — Interactive Budget Dashboard** is a static, responsive budgeting website. It allows users to record expenses, change a monthly budget, and see totals and budget status update in the browser.
-
-### Technologies used
-
-- HTML5 for page structure and forms.
-- CSS3 for styling and responsive layouts.
-- JavaScript (ES6+) for arrays, conditionals, loops, DOM manipulation, and event handling.
-- GitHub for source control and project hosting.
-- Netlify for static website hosting and continuous deployment.
-
-### GitHub repository information
-
-- Repository: [Maqfirhaji1/spendwise-dashboard](https://github.com/Maqfirhaji1/spendwise-dashboard)
-- Default branch: `main`
-- Visibility: Public
-
-### Live Netlify website URL
-
-**Live website:** [https://spendwise-dashboard-lx9l.netlify.app/](https://spendwise-dashboard-lx9l.netlify.app/)
-
-The site is deployed on Netlify from the `main` branch of this GitHub repository.
-
-### Deployment process summary
-
-1. Keep the complete website files in the root of the public GitHub repository.
-2. Sign in to Netlify and choose **Add new project** / **Import an existing project**.
-3. Choose GitHub and authorize Netlify to access this repository.
-4. Select `Maqfirhaji1/spendwise-dashboard` and the `main` branch.
-5. Configure the site as a static website. The included `netlify.toml` sets the publish directory to the repository root (`.`) and does not require a build command.
-6. Deploy the site and copy the production URL provided by Netlify.
-7. Open the live URL and confirm that the SpendWise dashboard loads.
-8. Test the website on desktop and mobile. Check that the HTML, CSS, JavaScript, forms, expense list, and budget updates work.
-9. To test continuous deployment, make a visible change to the page, commit and push it to the `main` branch, then confirm Netlify starts and completes a new production deploy. Refresh the live site and verify the visible change is present.
-
-### Challenges encountered during deployment
-
-The project is a static HTML/CSS/JavaScript site and does not need a package installation or compilation step. The main deployment dependency was authorizing Netlify to access the GitHub repository and using the root publish directory. The `netlify.toml` file documents this configuration. The first production deployment is complete and the live URL above has been opened successfully.
-
-### Lessons learned
-
-- A public GitHub repository can act as the source for a hosted website.
-- Netlify can publish static files directly without a framework or build process.
-- A correct publish directory is essential for Netlify to find `index.html`.
-- Connecting a GitHub branch enables continuous deployment after future pushes.
-- A successful deployment should be followed by browser testing of layout, assets, scripts, and interactive features.
-
-### Deployment verification checklist
-
-- [x] Netlify project is connected to the public GitHub repository.
-- [x] First production deployment succeeds.
-- [ ] A custom Netlify site name has been set.
-- [x] Actual live Netlify URL is added above.
-- [x] Live website loads and displays the SpendWise dashboard.
-- [ ] Add, delete, clear, and budget-update actions work on the live site.
-- [ ] A visible change is pushed to GitHub and appears after an automatic Netlify deployment.
+*SpendWise is a demonstration project for learning front-end web development and deployment. Its sample financial figures are illustrative and should not be treated as real account balances or financial records.*
